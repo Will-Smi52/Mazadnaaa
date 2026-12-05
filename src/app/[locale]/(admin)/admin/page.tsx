@@ -58,9 +58,8 @@ export default async function AdminConsolePage({
       .limit(25),
     supabase
       .from("products")
-      .select("id, product_code, title, category, condition, created_at")
-      .order("created_at", { ascending: false })
-      .limit(25),
+      .select("id, product_code, title, category, condition, description, image_url, images, created_at")
+      .order("created_at", { ascending: false }),
     supabase
       .from("auctions")
       .select("id, status, current_price, start_price, winner_id, ends_at")

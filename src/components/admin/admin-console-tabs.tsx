@@ -23,6 +23,10 @@ import {
   type AdminNotificationItem,
 } from "@/components/admin/admin-notifications-panel";
 import {
+  AdminProductsManager,
+  type AdminProductRow,
+} from "@/components/admin/admin-products-manager";
+import {
   createAdminProductAction,
   deleteAdminProductAction,
   updateOrderStatusAction,
@@ -34,14 +38,7 @@ type TabKey = "overview" | "products" | "orders" | "winners" | "users" | "logs";
 export interface AdminConsoleTabsProps {
   locale: string;
   initialNotifications: AdminNotificationItem[];
-  products: {
-    id: string;
-    product_code: number;
-    title: string;
-    category: string;
-    condition: string;
-    created_at: string;
-  }[];
+  products: AdminProductRow[];
   orders: {
     id: string;
     total_amount: number;
@@ -193,99 +190,7 @@ export function AdminConsoleTabs({
         <AdminNotificationsPanel locale={locale} initialNotifications={initialNotifications} />
       )}
 
-      {activeTab === "products" && (
-        <div className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Plus className="h-4 w-4 text-emerald" />
-                {isAr ? "إضافة منتج / مزاد جديد" : "Add Product / Auction"}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form action={handleCreateProduct} className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                <Input
-                  name="title"
-                  required
-                  placeholder={isAr ? "اسم المنتج *" : "Product title *"}
-                />
-                <Input
-                  name="category"
-                  placeholder={isAr ? "التصنيف (مثلاً: إلكترونيات)" : "Category"}
-                />
-                <select
-                  name="condition"
-                  defaultValue="used"
-                  className="h-10 rounded-md border border-border bg-background px-3 text-sm"
-                >
-                  <option value="new">{isAr ? "جديد" : "New"}</option>
-                  <option value="used">{isAr ? "مستعمل" : "Used"}</option>
-                  <option value="refurbished">{isAr ? "مجدد" : "Refurbished"}</option>
-                </select>
-                <Input
-                  name="image_url"
-                  placeholder={isAr ? "رابط الصورة (اختياري)" : "Image URL (optional)"}
-                />
-                <Input
-                  name="start_price"
-                  type="number"
-                  min="0"
-                  placeholder={isAr ? "سعر بداية المزاد (اختياري)" : "Auction start price"}
-                />
-                <Input name="ends_at" type="datetime-local" />
-                <Input
-                  name="description"
-                  className="md:col-span-2"
-                  placeholder={isAr ? "وصف المنتج" : "Description"}
-                />
-                <Button type="submit" disabled={isPending}>
-                  {isPending
-                    ? isAr
-                      ? "جاري الحفظ..."
-                      : "Saving..."
-                    : isAr
-                      ? "إضافة المنتج"
-                      : "Create Product"}
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>{isAr ? "قائمة المنتجات" : "Products List"}</CardTitle>
-            </CardHeader>
-            <CardContent className="divide-y divide-border text-sm">
-              {!products.length ? (
-                <p className="text-ink-muted">
-                  {isAr ? "لا توجد منتجات بعد" : "No products yet"}
-                </p>
-              ) : (
-                products.map((p) => (
-                  <div key={p.id} className="flex items-center justify-between gap-3 py-2.5">
-                    <div>
-                      <span className="font-mono text-xs text-ink-muted">#{p.product_code}</span>
-                      <span className="ms-2 font-semibold">{p.title}</span>
-                      <Badge variant="secondary" className="ms-2">
-                        {p.category}
-                      </Badge>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={isPending}
-                      onClick={() => handleDeleteProduct(p.id)}
-                      className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-red-500 hover:bg-red-500/10"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      {isAr ? "حذف" : "Delete"}
-                    </button>
-                  </div>
-                ))
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      )}
+      {activeTab === "products" && <AdminProductsManager locale={locale} products={products} />}
 
       {activeTab === "orders" && (
         <Card>
