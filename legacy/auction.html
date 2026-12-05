@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المزاد المباشر - مزادنا</title>
+  <link rel="icon" href="assets/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="module" src="assets/js/chrome.js"></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0f0d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="مزادنا" />
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a href="index.html" class="brand-link">
+        <img src="assets/img/logo.jpg" alt="شعار مزادنا" />
+        <div>
+          <div class="brand">مزادنا</div>
+          <div class="tag">مزادات حقيقية، لحظة بلحظة</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#" id="auth-link" class="hidden">دخول</a>
+      </nav>
+    </header>
+
+    <div id="not-found" class="hidden">
+      <p style="margin-top:40px">المزاد ده مش موجود. <a href="index.html">ارجع للمزادات</a></p>
+    </div>
+
+    <div id="auction-root" class="hidden">
+      <div class="crumb-row">
+        <div class="crumbs"><a href="index.html">المزادات</a> / <span id="a-cat"></span></div>
+        <button type="button" class="ctrl-btn" id="share-btn">مشاركة المزاد</button>
+      </div>
+
+      <div class="auction-layout">
+        <div>
+          <img id="a-img" class="thumb" src="" alt="" />
+          <div id="a-gallery" class="gallery-thumbs"></div>
+          <div class="panel" style="margin-top:16px">
+            <h2 id="a-title"></h2>
+            <p id="a-desc" style="color:var(--silver);font-size:15px"></p>
+            <p id="a-estimate" style="color:var(--muted);font-size:13px;margin-top:8px"></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="meta" style="margin-bottom:6px">
+              <span id="a-state" class="timer"></span>
+              <span id="a-bidcount" style="color:var(--muted);font-size:13px"></span>
+            </div>
+            <div class="big-price" id="a-price"></div>
+            <div style="color:var(--muted);font-size:13px" id="a-floor"></div>
+
+            <div id="winner-banner" class="winner-banner hidden"></div>
+
+            <div id="profile-gate" class="winner-banner live hidden" style="margin-top:14px">
+              <strong>استكمل بيانات حسابك للمزايدة</strong>
+              <p style="font-size:13px;margin:6px 0 10px">يرجى إضافة اسمك الكامل ورقم موبايلك في صفحة حسابك لتفعيل المزايدة.</p>
+              <a class="btn sm block" href="account.html#profile">استكمال البيانات الآن</a>
+            </div>
+
+            <div id="bid-box">
+              <div class="choice-row" id="increments"></div>
+              <div class="custom-bid-row">
+                <input type="number" id="custom-bid-input" dir="ltr" min="1" placeholder="مبلغ مخصص" />
+                <button class="btn" id="bid-btn">زايد</button>
+              </div>
+              <div class="name-row">
+                <span style="font-size:12px;color:var(--muted)" id="user-display-label"></span>
+                <button type="button" class="link-btn" id="change-name-btn">تغيير اسمك الظاهر</button>
+              </div>
+            </div>
+
+            <div id="login-box" class="hidden" style="margin-top:14px">
+              <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="a-tab-login">تسجيل الدخول</button>
+                <button type="button" class="auth-tab" id="a-tab-register">إنشاء حساب</button>
+              </div>
+              <div id="a-login-fields">
+                <div class="field"><label>البريد الإلكتروني</label><input type="email" id="email-input" dir="ltr" autocomplete="email" placeholder="name@email.com" /></div>
+                <div class="field"><label>كلمة المرور</label><input type="password" id="a-password-input" dir="ltr" autocomplete="current-password" placeholder="••••••" /></div>
+                <button class="btn block" id="a-login-btn" type="button">تسجيل الدخول</button>
+              </div>
+              <div id="a-register-fields" class="hidden">
+                <div class="field"><label>الاسم الكامل</label><input type="text" id="a-reg-name" autocomplete="name" placeholder="الاسم الكامل" /></div>
+                <div class="field"><label>البريد الإلكتروني</label><input type="email" id="a-reg-email" dir="ltr" autocomplete="email" placeholder="name@email.com" /></div>
+                <div class="field"><label>كلمة المرور</label><input type="password" id="a-reg-password" dir="ltr" autocomplete="new-password" placeholder="••••••" /></div>
+                <div class="field">
+                  <label>رقم الموبايل</label>
+                  <div class="phone-row">
+                    <select id="a-country-code"></select>
+                    <input type="tel" id="a-phone-input" dir="ltr" autocomplete="tel" placeholder="010XXXXXXXX" />
+                  </div>
+                </div>
+                <button class="btn block" id="a-register-btn" type="button">إنشاء حساب</button>
+              </div>
+            </div>
+
+            <div class="status-line" id="status"></div>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <h2>سجل المزايدات</h2>
+            <ul class="bids" id="bids-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="checkout-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card panel">
+        <h3>إتمام الدفع وتأكيد الشحن</h3>
+        <div id="co-summary" class="winner-banner won" style="margin-bottom:14px"></div>
+        <div class="field">
+          <label>طريقة الدفع</label>
+          <select id="co-method">
+            <option value="card">بطاقة بنكية (Visa / Mastercard)</option>
+            <option value="instapay">انستاباي (InstaPay)</option>
+            <option value="fawry">فوري (Fawry)</option>
+            <option value="cod">الدفع عند الاستلام</option>
+          </select>
+        </div>
+        <div class="field"><label>المدينة / المحافظة</label><input id="co-city" placeholder="القاهرة / الإسكندرية / الجيزة..." /></div>
+        <div class="field"><label>عنوان التوصيل بالتفصيل</label><textarea id="co-address" rows="2" placeholder="الشارع، رقم العمارة، الشقة..."></textarea></div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="co-confirm-btn">تأكيد الدفع وتحويل للشحن</button>
+          <button type="button" class="btn ghost" id="co-close-btn">إلغاء</button>
+        </div>
+        <div class="status-line" id="co-status"></div>
+      </div>
+    </div>
+
+    <footer class="footer">مزادنا — أي مزايدة في آخر دقيقة بتمدد وقت المزاد تلقائياً.</footer>
+  </div>
+
+  <script type="module" src="assets/js/auction.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.mazadna_eg.twa",
+        "sha256_cert_fingerprints": ["37:CD:60:FE:78:A4:C6:4A:8E:FB:07:4F:97:7D:88:DC:EE:02:D3:1D:B6:85:7A:87:10:94:DA:E8:B2:1F:4C:91"]
+      }
+    }]

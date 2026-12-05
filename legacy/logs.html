@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سجل النشاط - مزادنا</title>
+  <link rel="icon" href="assets/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="module" src="assets/js/chrome.js"></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0f0d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="مزادنا" />
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <img src="assets/img/logo.jpg" alt="شعار مزادنا" />
+      <div>
+        <div class="brand">سجل النشاط</div>
+        <div class="tag">كل حركة على المنصة بالترتيب</div>
+      </div>
+      <nav>
+        <a href="index.html">المزادات</a>
+        <a href="admin.html">لوحة التحكم</a>
+        <a href="users.html">المستخدمين</a>
+        <a href="dashboard.html">المؤشرات</a>
+        <a href="#" id="auth-link">دخول</a>
+      </nav>
+    </header>
+
+    <div id="login-panel" class="panel hidden" style="max-width:420px;margin:50px auto">
+      <h2>دخول المالك</h2>
+      <div class="field"><label>الإيميل</label><input type="email" id="email-input" dir="ltr" placeholder="name@email.com" /></div>
+      <button class="btn ghost block" id="send-code-btn">ابعتلي كود الدخول</button>
+      <div id="otp-row" class="hidden">
+        <div class="field" style="margin-top:10px"><label>الكود</label><input type="text" id="otp-input" dir="ltr" inputmode="numeric" placeholder="٦ أرقام" /></div>
+        <button class="btn block" id="verify-btn">تأكيد الدخول</button>
+      </div>
+      <div class="status-line" id="login-status"></div>
+    </div>
+
+    <div id="denied" class="hidden"><p style="margin-top:40px">الحساب ده مش حساب مالك.</p></div>
+
+    <div id="dash" class="hidden">
+      <div class="toolbar">
+        <input type="search" id="l-search" placeholder="ابحث بالفاعل أو التفاصيل..." />
+        <select id="l-filter-action">
+          <option value="all">كل الأحداث</option>
+          <option value="sign_in">تسجيل دخول</option>
+          <option value="bid">مزايدة جديدة</option>
+          <option value="product_added">إضافة منتج</option>
+          <option value="product_updated">تعديل منتج</option>
+          <option value="product_deleted">حذف منتج</option>
+          <option value="auction_created">فتح مزاد</option>
+          <option value="auction_closed">قفل مزاد</option>
+          <option value="user_updated">تحديث مستخدم</option>
+        </select>
+        <select id="l-sort">
+          <option value="newest">الأحدث</option>
+          <option value="oldest">الأقدم</option>
+        </select>
+        <select id="l-pagesize" aria-label="عدد الصفوف">
+          <option value="25">25 سجل</option>
+          <option value="50">50 سجل</option>
+          <option value="100">100 سجل</option>
+          <option value="all">الكل</option>
+        </select>
+        <div class="btn-row">
+          <button type="button" class="btn sm ghost" id="l-export-xlsx">تصدير Excel</button>
+          <button type="button" class="btn sm ghost" id="l-export-pdf">طباعة / PDF</button>
+        </div>
+      </div>
+      <div class="panel table-wrap">
+        <table>
+          <thead><tr><th>الوقت</th><th>الفاعل</th><th>الحدث</th><th>التفاصيل</th></tr></thead>
+          <tbody id="log-table"></tbody>
+        </table>
+        <div id="l-pager" class="pager"></div>
+      </div>
+    </div>
+
+    <footer class="footer">مزادنا — لوحة التحكم للمالك فقط.</footer>
+  </div>
+
+  <script type="module" src="assets/js/logs.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
+</body>
+</html>

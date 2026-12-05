@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مزادنا - مزادات حقيقية، لحظة بلحظة</title>
+  <link rel="icon" href="assets/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="module" src="assets/js/chrome.js"></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0f0d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="مزادنا" />
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a href="index.html" class="brand-link">
+        <img src="assets/img/logo.jpg" alt="شعار مزادنا" />
+        <div>
+          <div class="brand">مزادنا</div>
+          <div class="tag">مزادات حقيقية، لحظة بلحظة</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#" id="auth-link" class="hidden">دخول</a>
+      </nav>
+    </header>
+
+    <div style="text-align:center"><span id="mode-badge" class="badge-demo hidden"></span></div>
+
+    <div class="filter-bar">
+      <div class="toolbar" style="margin:0">
+        <input type="search" id="search-input" name="mazadna_search" autocomplete="off" spellcheck="false" placeholder="ابحث عن منتج أو تصنيف..." />
+        <select id="home-sort">
+          <option value="ending">ينتهي قريباً</option>
+          <option value="price_desc">الأعلى سعراً</option>
+          <option value="price_asc">الأقل سعراً</option>
+          <option value="bids_desc">الأكثر مزايدة</option>
+        </select>
+        <select id="home-pagesize" aria-label="عدد المنتجات في الصفحة">
+          <option value="25">عرض 25</option>
+          <option value="50">عرض 50</option>
+          <option value="100">عرض 100</option>
+          <option value="all">عرض الكل</option>
+        </select>
+      </div>
+      <div id="category-chips" class="chips"></div>
+    </div>
+
+    <h2 class="section-title">مزادات شغالة دلوقتي</h2>
+    <div id="live-grid" class="grid"></div>
+    <div id="live-pager" class="pager"></div>
+
+    <h2 class="section-title">قادمة قريباً</h2>
+    <div id="upcoming-grid" class="grid"></div>
+
+    <h2 class="section-title">مزادات خلصت</h2>
+    <div id="ended-grid" class="grid"></div>
+
+    <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card panel">
+        <h3 id="auth-modal-title">حسابك في مزادنا</h3>
+        <div id="auth-guest-box">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tab-login">تسجيل الدخول</button>
+            <button type="button" class="auth-tab" id="tab-register">إنشاء حساب</button>
+          </div>
+          <div id="login-fields">
+            <div class="field"><label>البريد الإلكتروني</label><input type="email" id="home-email-input" dir="ltr" autocomplete="email" placeholder="name@email.com" /></div>
+            <div class="field"><label>كلمة المرور</label><input type="password" id="home-password-input" dir="ltr" autocomplete="current-password" placeholder="••••••" /></div>
+            <button class="btn block" id="home-login-btn" type="button">تسجيل الدخول</button>
+          </div>
+          <div id="register-fields" class="hidden">
+            <div class="field"><label>الاسم الكامل</label><input type="text" id="home-reg-name" autocomplete="name" placeholder="الاسم الكامل" /></div>
+            <div class="field"><label>البريد الإلكتروني</label><input type="email" id="home-reg-email" dir="ltr" autocomplete="email" placeholder="name@email.com" /></div>
+            <div class="field"><label>كلمة المرور</label><input type="password" id="home-reg-password" dir="ltr" autocomplete="new-password" placeholder="••••••" /></div>
+            <div class="field">
+              <label>رقم الموبايل</label>
+              <div class="phone-row">
+                <select id="home-country-code"></select>
+                <input type="tel" id="home-phone-input" dir="ltr" autocomplete="tel" placeholder="010XXXXXXXX" />
+              </div>
+            </div>
+            <button class="btn block" id="home-register-btn" type="button">إنشاء حساب</button>
+          </div>
+        </div>
+        <div id="auth-user-box" class="hidden">
+          <div class="field"><label>اسم العرض في المزايدات</label><input type="text" id="home-name-input" placeholder="اسمك الظاهر للناس" /></div>
+          <div class="btn-row">
+            <button class="btn" id="home-save-name-btn">حفظ الاسم</button>
+            <button class="btn danger" id="home-signout-btn" type="button">خروج</button>
+          </div>
+        </div>
+        <div class="status-line" id="home-auth-status"></div>
+        <button class="btn ghost block" id="home-close-modal-btn" type="button" style="margin-top:10px">إغلاق</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      مزادنا — الصور المعروضة توضيحية لأغراض العرض. جميع المزادات تخضع لشروط المنصة. <a href="privacy.html" style="color:inherit">سياسة الخصوصية</a>
+    </footer>
+  </div>
+
+  <script type="module" src="assets/js/home.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم - مزادنا</title>
+  <link rel="icon" href="assets/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="module" src="assets/js/chrome.js"></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0f0d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="مزادنا" />
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <img src="assets/img/logo.jpg" alt="شعار مزادنا" />
+      <div>
+        <div class="brand">مزادنا</div>
+        <div class="tag">لوحة تحكم المالك</div>
+      </div>
+      <nav>
+        <a href="index.html">المزادات</a>
+        <a href="users.html">المستخدمين</a>
+        <a href="dashboard.html">المؤشرات</a>
+        <a href="logs.html">السجل</a>
+        <a href="#" id="auth-link">دخول</a>
+      </nav>
+    </header>
+
+    <div id="login-panel" class="panel hidden" style="max-width:420px;margin:50px auto">
+      <h2>دخول المالك</h2>
+      <div class="field"><label>الإيميل</label><input type="email" id="email-input" dir="ltr" placeholder="name@email.com" /></div>
+      <button class="btn ghost block" id="send-code-btn">ابعتلي كود الدخول</button>
+      <div id="otp-row" class="hidden">
+        <div class="field" style="margin-top:10px"><label>الكود</label><input type="text" id="otp-input" dir="ltr" inputmode="numeric" placeholder="٦ أرقام" /></div>
+        <button class="btn block" id="verify-btn">تأكيد الدخول</button>
+      </div>
+      <div class="status-line" id="login-status"></div>
+    </div>
+
+    <div id="denied" class="hidden"><p style="margin-top:40px">الحساب ده مش حساب مالك.</p></div>
+
+    <div id="dash" class="hidden">
+      <div class="stats" id="stats"></div>
+
+      <h2 class="section-title" id="product-form-heading">أضف منتج</h2>
+      <div class="panel" id="product-form-panel">
+        <div class="product-form-grid">
+          <div>
+            <div class="field"><label>اسم المنتج</label><input id="p-title" placeholder="مثال: ساعة أوميجا كلاسيك" /></div>
+            <div class="field"><label>التصنيف</label><input id="p-cat" placeholder="ساعات / سيارات / موبايلات..." /></div>
+            <div class="field"><label>الوصف</label><textarea id="p-desc" rows="3" placeholder="حالة المنتج والمواصفات المهمة..."></textarea></div>
+            <div class="row-3">
+              <div class="field"><label>الحد الأدنى (تقدير من)</label><input id="p-est-min" type="number" min="0" /></div>
+              <div class="field"><label>الحد الأقصى (تقدير إلى)</label><input id="p-est-max" type="number" min="0" /></div>
+              <div class="field"><label>السعر الاحتياطي السري (Reserve)</label><input id="p-reserve" type="number" min="0" placeholder="مخفي عن الزوار" /></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="field">
+              <label>صورة المنتج (رفع من جهازك أو رابط)</label>
+              <label class="upload-box" id="upload-box" for="p-img-file">
+                <input type="file" id="p-img-file" accept="image/*" class="hidden" />
+                <img id="p-img-preview" class="img-preview hidden" src="" alt="" />
+                <div id="upload-placeholder" class="upload-placeholder">
+                  <strong>اضغط لاختيار صورة من جهازك</strong>
+                  <span>أو اسحب الصورة هنا (JPG / PNG / WebP)</span>
+                </div>
+              </label>
+            </div>
+            <div class="field">
+              <label>أو الصق رابط الصورة</label>
+              <input id="p-img" dir="ltr" placeholder="https://... أو assets/img/product-watch.jpg" />
+            </div>
+            <div class="quick-imgs">
+              <span style="font-size:12px;color:var(--muted)">صور جاهزة:</span>
+              <button type="button" class="chip-btn" data-sample="assets/img/product-watch.jpg">ساعة</button>
+              <button type="button" class="chip-btn" data-sample="assets/img/product-car.jpg">سيارة</button>
+              <button type="button" class="chip-btn" data-sample="assets/img/product-phone.jpg">موبايل</button>
+              <button type="button" class="chip-btn hidden" id="clear-img-btn">مسح الصورة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:8px">
+          <button class="btn" id="add-product-btn">حفظ المنتج</button>
+          <button class="btn ghost hidden" id="cancel-edit-btn" type="button">إلغاء التعديل</button>
+        </div>
+        <div class="status-line" id="product-status"></div>
+      </div>
+
+      <h2 class="section-title">إدارة المنتجات</h2>
+      <div class="toolbar">
+        <input type="search" id="p-search" placeholder="ابحث في المنتجات..." />
+        <select id="p-filter-cat"><option value="all">كل التصنيفات</option></select>
+        <select id="p-sort">
+          <option value="newest">الأحدث</option>
+          <option value="title">حسب الاسم</option>
+          <option value="est_desc">أعلى تقدير</option>
+        </select>
+        <select id="p-pagesize" aria-label="عدد الصفوف">
+          <option value="25">25 منتج</option>
+          <option value="50">50 منتج</option>
+          <option value="100">100 منتج</option>
+          <option value="all">الكل</option>
+        </select>
+        <div class="btn-row">
+          <label class="btn sm" for="p-import-xlsx" style="margin:0">استيراد Excel</label>
+          <input type="file" id="p-import-xlsx" accept=".xlsx,.xls,.csv" class="hidden" />
+          <button type="button" class="btn sm ghost" id="p-template-xlsx">قالب Excel</button>
+          <button type="button" class="btn sm ghost" id="p-export-xlsx">تصدير Excel</button>
+          <button type="button" class="btn sm ghost" id="p-export-pdf">طباعة / PDF</button>
+        </div>
+      </div>
+      <div id="p-bulk-bar" class="bulk-bar hidden">
+        <strong id="p-bulk-count">تم تحديد 0</strong>
+        <div class="btn-row">
+          <button type="button" class="btn sm ghost" id="p-bulk-xlsx">استخراج المحدد Excel</button>
+          <button type="button" class="btn sm ghost" id="p-bulk-pdf">طباعة / PDF المحدد</button>
+          <button type="button" class="btn sm danger" id="p-bulk-del">حذف المحدد</button>
+          <button type="button" class="btn sm ghost" id="p-bulk-clear">إلغاء التحديد</button>
+        </div>
+      </div>
+      <div class="panel table-wrap">
+        <table>
+          <thead><tr><th style="width:36px"><input type="checkbox" id="p-select-all" class="chk" /></th><th>المنتج</th><th>التصنيف</th><th>التقدير</th><th>إجراءات</th></tr></thead>
+          <tbody id="products-table"></tbody>
+        </table>
+        <div id="p-pager" class="pager"></div>
+      </div>
+
+      <h2 class="section-title" id="open-auction-heading">افتح مزاد</h2>
+      <div class="panel">
+        <div class="field"><label>المنتج</label><select id="a-product"></select></div>
+        <div class="row-4">
+          <div class="field"><label>سعر الافتتاح</label><input id="a-start" type="number" min="0" /></div>
+          <div class="field"><label>أقل زيادة</label><input id="a-inc" type="number" min="1" value="50" /></div>
+          <div class="field"><label>تاريخ البدء (اختياري - فارغ = الآن)</label><input id="a-starts-at" type="datetime-local" dir="ltr" /></div>
+          <div class="field"><label>مدة المزاد (ساعات)</label><input id="a-hours" type="number" min="1" value="24" /></div>
+        </div>
+        <button class="btn" id="open-auction-btn">افتح المزاد</button>
+        <div class="status-line" id="auction-status"></div>
+      </div>
+
+      <h2 class="section-title">المزادات الحالية</h2>
+      <div class="toolbar">
+        <input type="search" id="a-search" placeholder="ابحث في المزادات..." />
+        <select id="a-filter-status">
+          <option value="all">كل الحالات</option>
+          <option value="live">شغال</option>
+          <option value="upcoming">قادم</option>
+          <option value="ended">انتهى</option>
+          <option value="closed">مقفول</option>
+        </select>
+        <select id="a-sort">
+          <option value="ending">ينتهي قريباً</option>
+          <option value="price_desc">الأعلى سعراً</option>
+          <option value="bids_desc">الأكثر مزايدة</option>
+        </select>
+        <select id="a-pagesize" aria-label="عدد الصفوف">
+          <option value="25">25 مزاد</option>
+          <option value="50">50 مزاد</option>
+          <option value="100">100 مزاد</option>
+          <option value="all">الكل</option>
+        </select>
+        <div class="btn-row">
+          <button type="button" class="btn sm ghost" id="a-export-xlsx">تصدير Excel</button>
+          <button type="button" class="btn sm ghost" id="a-export-pdf">طباعة / PDF</button>
+        </div>
+      </div>
+      <div id="a-bulk-bar" class="bulk-bar hidden">
+        <strong id="a-bulk-count">تم تحديد 0</strong>
+        <div class="btn-row">
+          <button type="button" class="btn sm ghost" id="a-bulk-xlsx">استخراج المحدد Excel</button>
+          <button type="button" class="btn sm ghost" id="a-bulk-pdf">طباعة / PDF المحدد</button>
+          <button type="button" class="btn sm danger" id="a-bulk-del">حذف المحدد</button>
+          <button type="button" class="btn sm ghost" id="a-bulk-clear">إلغاء التحديد</button>
+        </div>
+      </div>
+      <div class="panel table-wrap">
+        <table>
+          <thead><tr><th style="width:36px"><input type="checkbox" id="a-select-all" class="chk" /></th><th>المنتج</th><th>السعر</th><th>مزايدات</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody id="auctions-table"></tbody>
+        </table>
+        <div id="a-pager" class="pager"></div>
+      </div>
+    </div>
+
+    <div id="auction-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card panel">
+        <h3>تعديل المزاد</h3>
+        <div class="field"><label>سعر الافتتاح</label><input id="edit-a-start" type="number" min="0" /></div>
+        <div class="field"><label>أقل زيادة</label><input id="edit-a-inc" type="number" min="1" /></div>
+        <div class="field"><label>وقت الانتهاء</label><input id="edit-a-ends" type="datetime-local" dir="ltr" /></div>
+        <div class="field">
+          <label>الحالة</label>
+          <select id="edit-a-status">
+            <option value="open">مفتوح</option>
+            <option value="closed">مقفول</option>
+            <option value="cancelled">ملغي</option>
+            <option value="draft">مسودة</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="save-auction-edit-btn">حفظ التعديل</button>
+          <button class="btn ghost" id="close-auction-modal-btn" type="button">إلغاء</button>
+        </div>
+        <div class="status-line" id="edit-auction-status"></div>
+      </div>
+    </div>
+
+    <footer class="footer">مزادنا — لوحة التحكم للمالك فقط.</footer>
+  </div>
+
+  <script type="module" src="assets/js/admin.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
+</body>
+</html>

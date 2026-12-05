@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الطلبات والشحن - مزادنا</title>
+  <link rel="icon" href="assets/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="module" src="assets/js/chrome.js"></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0f0d" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a href="index.html" class="brand-link">
+        <img src="assets/img/logo.jpg" alt="شعار مزادنا" />
+        <div>
+          <div class="brand">الطلبات والشحن</div>
+          <div class="tag">متابعة المدفوعات وتجهيز وشحن المزادات المباعة</div>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">المزادات</a>
+        <a href="admin.html">لوحة التحكم</a>
+        <a href="users.html">العملاء</a>
+        <a href="dashboard.html">المؤشرات</a>
+        <a href="#" id="auth-link">دخول</a>
+      </nav>
+    </header>
+
+    <div id="login-panel" class="panel hidden" style="max-width:420px;margin:50px auto"></div>
+    <div id="denied" class="hidden"><p style="margin-top:40px">الحساب ده مش حساب مالك.</p></div>
+
+    <div id="dash" class="hidden">
+      <div class="stats" id="o-stats"></div>
+
+      <div class="toolbar">
+        <input type="search" id="o-search" placeholder="ابحث بالمنتج أو اسم الفائز أو الموبايل أو رقم التتبع..." />
+        <select id="o-filter-ship">
+          <option value="all">كل حالات الشحن</option>
+          <option value="pending_payment">بانتظار الدفع</option>
+          <option value="preparing">جاري التجهيز</option>
+          <option value="shipped">تم الشحن</option>
+          <option value="delivered">تم التسليم</option>
+        </select>
+        <select id="o-pagesize">
+          <option value="25">25 طلب</option>
+          <option value="50">50 طلب</option>
+          <option value="100">100 طلب</option>
+          <option value="all">الكل</option>
+        </select>
+        <div class="btn-row">
+          <button type="button" class="btn sm ghost" id="o-export-xlsx">تصدير Excel</button>
+          <button type="button" class="btn sm ghost" id="o-export-pdf">طباعة / PDF</button>
+        </div>
+      </div>
+
+      <div class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>الفائز والعنوان</th>
+              <th>المبلغ والدفع</th>
+              <th>حالة الشحن</th>
+              <th>التتبع</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="orders-table"></tbody>
+        </table>
+        <div id="o-pager" class="pager"></div>
+      </div>
+    </div>
+
+    <div id="ship-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card panel">
+        <h3>تحديث حالة الطلب والشحن</h3>
+        <div class="field">
+          <label>حالة الدفع</label>
+          <select id="m-pay-status">
+            <option value="pending_payment">بانتظار الدفع</option>
+            <option value="paid">تم الدفع</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>حالة الشحن</label>
+          <select id="m-ship-status">
+            <option value="pending_payment">بانتظار الدفع</option>
+            <option value="preparing">تم الدفع — جاري التجهيز</option>
+            <option value="shipped">تم الشحن</option>
+            <option value="delivered">تم التسليم</option>
+          </select>
+        </div>
+        <div class="field"><label>شركة الشحن</label><input id="m-carrier" placeholder="أرامكس / بوسطة / DHL..." /></div>
+        <div class="field"><label>رقم التتبع (Tracking Number)</label><input id="m-tracking" dir="ltr" placeholder="TRK-123456" /></div>
+        <div class="field"><label>ملاحظات الشحن</label><textarea id="m-notes" rows="2"></textarea></div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="m-save-btn">حفظ التحديث</button>
+          <button type="button" class="btn ghost" id="m-close-btn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">مزادنا — إدارة الطلبات والشحن.</footer>
+  </div>
+
+  <script type="module" src="assets/js/orders.js"></script>
+</body>
+</html>

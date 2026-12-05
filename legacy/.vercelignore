@@ -1,0 +1,10 @@
+supabase/
+scripts/
+server.js
+package.json
+README.md
+.netlify/
+netlify.toml
+.git/
+.env
+.env.*

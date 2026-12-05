@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية - مزادنا</title>
+  <link rel="icon" href="assets/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="module" src="assets/js/chrome.js"></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0f0d" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <img src="assets/img/logo.jpg" alt="شعار مزادنا" />
+      <div>
+        <div class="brand">مزادنا</div>
+        <div class="tag">سياسة الخصوصية</div>
+      </div>
+      <nav><a href="index.html">المزادات</a></nav>
+    </header>
+
+    <h2 class="section-title">سياسة الخصوصية</h2>
+    <div class="card" style="padding:20px; line-height:2">
+      <p><strong>آخر تحديث:</strong> 26 نوفمبر 2026</p>
+      <p>منصة مزادنا ("المنصة") تحترم خصوصيتك. هذه الصفحة توضح البيانات التي نجمعها وكيف نستخدمها.</p>
+      <h3>البيانات التي نجمعها</h3>
+      <p>عند إنشاء حساب نطلب بريدك الإلكتروني واسمك. وعند استخدام المنصة نسجل مزايداتك (المبلغ والوقت) لأنها جزء أساسي من عمل المزاد العلني.</p>
+      <h3>كيف نستخدم البيانات</h3>
+      <p>نستخدم بريدك لتأكيد الحساب والتواصل بخصوص المزادات التي تشارك فيها. المزايدات تظهر للمشاركين في نفس المزاد كجزء من طبيعة المزاد المباشر.</p>
+      <h3>التخزين والحماية</h3>
+      <p>البيانات مخزنة على بنية تحتية سحابية آمنة (Supabase) مع قواعد وصول صارمة. لا نبيع بياناتك ولا نشاركها مع أي طرف ثالث لأغراض تسويقية.</p>
+      <h3>حقوقك</h3>
+      <p>يمكنك طلب تصحيح أو حذف بيانات حسابك في أي وقت بالتواصل معنا من البريد المسجل في حسابك.</p>
+      <h3>التواصل</h3>
+      <p>لأي سؤال عن الخصوصية راسلنا على البريد الخاص بالمنصة.</p>
+    </div>
+
+    <footer class="footer">
+      مزادنا — الصور المعروضة توضيحية لأغراض العرض. جميع المزادات تخضع لشروط المنصة.
+    </footer>
+  </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حسابي وطلباتي - مزادنا</title>
+  <link rel="icon" href="assets/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="module" src="assets/js/chrome.js"></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0f0d" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <img src="assets/img/logo.jpg" alt="شعار مزادنا" />
+      <div>
+        <div class="brand">حسابي</div>
+        <div class="tag">إدارة الحساب، المزايدات، الطلبات والتوصيل والدفع</div>
+      </div>
+      <nav>
+        <a href="index.html">المزادات</a>
+      </nav>
+    </header>
+
+    <div id="acc-guest" class="panel hidden" style="max-width:440px;margin:40px auto;text-align:center">
+      <h2>سجل دخولك لإدارة حسابك وطلباتك</h2>
+      <p style="color:var(--muted);margin:10px 0 18px">المنتجات والمزادات متاحة للجميع، وتسجيل الدخول يتيح لك متابعة مزايداتك وطلباتك.</p>
+      <a class="btn block" href="index.html">العودة للمتجر وتسجيل الدخول</a>
+    </div>
+
+    <div id="acc-root" class="hidden" style="margin-top:20px">
+      <div class="chips" style="margin-bottom:16px">
+        <button type="button" class="chip-btn active" data-acc-tab="profile">👤 بيانات الحساب والعنوان</button>
+        <button type="button" class="chip-btn" data-acc-tab="bids">🔨 مزايداتي ومنتجاتي</button>
+        <button type="button" class="chip-btn" data-acc-tab="orders">📦 الطلبات والتوصيل</button>
+        <button type="button" class="chip-btn" data-acc-tab="payments">💳 المدفوعات</button>
+      </div>
+
+      <section id="sec-profile" class="panel">
+        <h2>بيانات الحساب وعنوان التوصيل</h2>
+        <div class="row-2">
+          <div class="field"><label>الاسم الكامل</label><input id="acc-name" /></div>
+          <div class="field"><label>البريد الإلكتروني</label><input id="acc-email" dir="ltr" disabled /></div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>رقم الموبايل</label>
+            <div class="phone-row">
+              <select id="acc-country-code"></select>
+              <input id="acc-phone" type="tel" dir="ltr" placeholder="010XXXXXXXX" />
+            </div>
+          </div>
+          <div class="field"><label>المدينة / المحافظة</label><input id="acc-city" placeholder="القاهرة / الإسكندرية / الجيزة..." /></div>
+        </div>
+        <div class="field"><label>عنوان التوصيل بالتفصيل</label><textarea id="acc-address" rows="2" placeholder="الشارع، رقم العمارة، الشقة، علامة مميزة..."></textarea></div>
+        <button type="button" class="btn" id="acc-save-btn">حفظ البيانات</button>
+        <div class="status-line" id="acc-status"></div>
+      </section>
+
+      <section id="sec-bids" class="panel table-wrap hidden">
+        <h2>مزايداتي ومنتجاتي</h2>
+        <table>
+          <thead><tr><th>المنتج</th><th>مزايدتك</th><th>السعر الحالي</th><th>الحالة</th><th></th></tr></thead>
+          <tbody id="acc-bids-table"></tbody>
+        </table>
+      </section>
+
+      <section id="sec-orders" class="panel table-wrap hidden">
+        <h2>الطلبات والتوصيل (المزادات التي فزت بها)</h2>
+        <table>
+          <thead><tr><th>المنتج</th><th>السعر النهائي</th><th>حالة الدفع</th><th>عنوان التوصيل</th></tr></thead>
+          <tbody id="acc-orders-table"></tbody>
+        </table>
+      </section>
+
+      <section id="sec-payments" class="panel table-wrap hidden">
+        <h2>المدفوعات</h2>
+        <table>
+          <thead><tr><th>المنتج</th><th>المبلغ المطلوب</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody id="acc-payments-table"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <footer class="footer">مزادنا — إدارة حسابك وطلباتك بكل أمان.</footer>
+  </div>
+
+  <script type="module" src="assets/js/account.js"></script>
+</body>
+</html>

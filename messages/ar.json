@@ -1,0 +1,67 @@
+{
+  "brand": {
+    "name": "مزادنا",
+    "tagline": "مزادات حقيقية، لحظة بلحظة",
+    "currency": "ج.م"
+  },
+  "nav": {
+    "home": "المزادات المباشرة",
+    "categories": "التصنيفات",
+    "account": "حسابي",
+    "watchlist": "قائمة المراقبة",
+    "orders": "الطلبات",
+    "admin": "لوحة الإدارة",
+    "seller": "بوابة البائع",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "logout": "تسجيل الخروج",
+    "privacy": "سياسة الخصوصية",
+    "terms": "شروط الاستخدام"
+  },
+  "theme": {
+    "light": "فاتح",
+    "dark": "غامق",
+    "system": "تلقائي"
+  },
+  "storefront": {
+    "heroTitle": "مزادات مباشرة موثوقة في مصر",
+    "heroSubtitle": "زايد لحظة بلحظة على منتجات مفحوصة ومضمونة مع دفع آمن وشحن لجميع المحافظات",
+    "searchPlaceholder": "ابحث باسم المنتج أو كود #10001...",
+    "endingSoon": "ينتهي قريباً",
+    "mostBidded": "الأكثر مزايدة",
+    "liveAuctions": "المزادات المباشرة الآن",
+    "upcomingAuctions": "مزادات مجدولة قادمة",
+    "endedAuctions": "مزادات منتهية",
+    "currentPrice": "السعر الحالي",
+    "startPrice": "سعر الافتتاح",
+    "bidsCount": "مزايدة",
+    "enterAuction": "ادخل المزاد",
+    "viewDetails": "التفاصيل",
+    "liveBadge": "مباشر",
+    "trustSecurePay": "دفع آمن (Stripe / Paymob / COD)",
+    "trustVerified": "حسابات موثّقة",
+    "trustShipping": "شحن وتتبع لكل المحافظات",
+    "emptyLive": "لا توجد مزادات مباشرة حالياً"
+  },
+  "auth": {
+    "loginTitle": "تسجيل الدخول",
+    "registerTitle": "إنشاء حساب جديد",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "fullName": "الاسم الكامل",
+    "phone": "رقم الموبايل",
+    "country": "الدولة",
+    "submitLogin": "دخول",
+    "submitRegister": "إنشاء الحساب",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "noAccount": "ليس لديك حساب؟",
+    "hasAccount": "لديك حساب بالفعل؟"
+  },
+  "errors": {
+    "notFoundTitle": "الصفحة غير موجودة",
+    "notFoundDesc": "عذراً، الرابط الذي طلبته غير متاح أو تم نقله.",
+    "backHome": "العودة للمزادات",
+    "genericTitle": "حدث خطأ غير متوقع",
+    "retry": "إعادة المحاولة"
+  }
+}

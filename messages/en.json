@@ -1,0 +1,67 @@
+{
+  "brand": {
+    "name": "Mazadna",
+    "tagline": "Live Auctions, Moment by Moment",
+    "currency": "EGP"
+  },
+  "nav": {
+    "home": "Live Auctions",
+    "categories": "Categories",
+    "account": "My Account",
+    "watchlist": "Watchlist",
+    "orders": "Orders",
+    "admin": "Admin Console",
+    "seller": "Seller Portal",
+    "login": "Sign In",
+    "register": "Create Account",
+    "logout": "Sign Out",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "storefront": {
+    "heroTitle": "Trusted Live Auctions in Egypt",
+    "heroSubtitle": "Bid in real time on verified items with secure checkout and nationwide shipping",
+    "searchPlaceholder": "Search by item name or #10001 code...",
+    "endingSoon": "Ending Soon",
+    "mostBidded": "Most Bidded",
+    "liveAuctions": "Live Auctions Now",
+    "upcomingAuctions": "Upcoming Scheduled Auctions",
+    "endedAuctions": "Ended Auctions",
+    "currentPrice": "Current Bid",
+    "startPrice": "Starting Price",
+    "bidsCount": "bids",
+    "enterAuction": "Enter Auction",
+    "viewDetails": "Details",
+    "liveBadge": "LIVE",
+    "trustSecurePay": "Secure Pay (Stripe / Paymob / COD)",
+    "trustVerified": "Verified Accounts",
+    "trustShipping": "Nationwide Tracked Shipping",
+    "emptyLive": "No live auctions at the moment"
+  },
+  "auth": {
+    "loginTitle": "Sign In",
+    "registerTitle": "Create Account",
+    "email": "Email Address",
+    "password": "Password",
+    "fullName": "Full Name",
+    "phone": "Mobile Number",
+    "country": "Country",
+    "submitLogin": "Sign In",
+    "submitRegister": "Create Account",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?"
+  },
+  "errors": {
+    "notFoundTitle": "Page Not Found",
+    "notFoundDesc": "Sorry, the page you requested does not exist or has been moved.",
+    "backHome": "Back to Auctions",
+    "genericTitle": "Something went wrong",
+    "retry": "Try Again"
+  }
+}
