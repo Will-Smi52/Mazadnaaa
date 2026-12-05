@@ -5,6 +5,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { LocaleToggle } from "./locale-toggle";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
+import { UserMenu } from "./user-menu";
 
 export async function Header() {
   const t = await getTranslations();
@@ -14,9 +15,16 @@ export async function Header() {
   } = await supabase.auth.getUser();
 
   let isAdmin = false;
+  let fullName = "";
+  let avatarUrl: string | null = null;
   if (user) {
-    const { data } = await supabase.rpc("is_admin");
-    isAdmin = Boolean(data);
+    const [{ data: adminFlag }, { data: profile }] = await Promise.all([
+      supabase.rpc("is_admin"),
+      supabase.from("profiles").select("full_name, avatar_url").eq("id", user.id).maybeSingle(),
+    ]);
+    isAdmin = Boolean(adminFlag);
+    fullName = profile?.full_name || user.email?.split("@")[0] || t("nav.account");
+    avatarUrl = profile?.avatar_url ?? null;
   }
 
   return (
@@ -55,9 +63,11 @@ export async function Header() {
             </Link>
           ) : null}
           {user ? (
-            <Button asChild variant="outline" size="sm">
-              <Link href="/account">{t("nav.account")}</Link>
-            </Button>
+            <UserMenu
+              fullName={fullName}
+              avatarUrl={avatarUrl}
+              signOutLabel={t("nav.logout", { defaultValue: "خروج" })}
+            />
           ) : (
             <Button asChild size="sm">
               <Link href="/login">{t("nav.login")}</Link>

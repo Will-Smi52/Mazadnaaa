@@ -43,9 +43,9 @@ export default async function AdminConsolePage({
     supabase.from("profiles").select("id", { count: "exact", head: true }),
     supabase
       .from("orders")
-      .select("id, total_amount, status, payment_method, created_at")
+      .select("id, user_id, total_amount, status, payment_method, created_at")
       .order("created_at", { ascending: false })
-      .limit(25),
+      .limit(100),
     supabase
       .from("activity_log")
       .select("id, actor, action, created_at")
@@ -72,6 +72,26 @@ export default async function AdminConsolePage({
       .order("created_at", { ascending: false })
       .limit(25),
   ]);
+
+  const customerStats = new Map<string, { orderCount: number; totalSpent: number }>();
+  for (const o of recentOrders ?? []) {
+    const uid = (o as { user_id?: string | null }).user_id;
+    if (!uid) continue;
+    const prev = customerStats.get(uid) ?? { orderCount: 0, totalSpent: 0 };
+    customerStats.set(uid, {
+      orderCount: prev.orderCount + 1,
+      totalSpent: prev.totalSpent + Number(o.total_amount ?? 0),
+    });
+  }
+
+  const enrichedCustomers = (customers ?? []).map((c) => {
+    const st = customerStats.get(c.id) ?? { orderCount: 0, totalSpent: 0 };
+    return {
+      ...c,
+      orderCount: st.orderCount,
+      totalSpent: st.totalSpent,
+    };
+  });
 
   const stats = [
     { label: isAr ? "المنتجات" : "Products", value: productsCount ?? 0 },
@@ -131,7 +151,7 @@ export default async function AdminConsolePage({
         products={products ?? []}
         orders={recentOrders ?? []}
         winners={closedAuctions ?? []}
-        customers={customers ?? []}
+        customers={enrichedCustomers}
         sellers={pendingSellers ?? []}
         logs={recentLogs ?? []}
       />

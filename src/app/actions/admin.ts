@@ -233,3 +233,33 @@ export async function updateSellerKycAction(
   revalidatePath("/[locale]/admin", "page");
   return { success: true };
 }
+
+export async function deleteAdminCustomerAction(customerId: string) {
+  const { supabase, user } = await requireAdmin();
+  if (customerId === user.id) {
+    return { error: "Cannot delete your own admin account" };
+  }
+  const { error } = await supabase.from("profiles").delete().eq("id", customerId);
+  if (error) return { error: error.message };
+  revalidatePath("/[locale]/admin", "page");
+  return { success: true };
+}
+
+export async function upgradeCustomerRoleAction(
+  customerId: string,
+  role: string,
+) {
+  const { supabase, user } = await requireAdmin();
+  const { error } = await supabase
+    .from("user_roles")
+    .upsert({ user_id: customerId, role }, { onConflict: "user_id,role" });
+  if (error) return { error: error.message };
+
+  await supabase.from("activity_log").insert({
+    actor: user.email ?? user.id,
+    action: `Upgraded user ${customerId.slice(0, 8)} to ${role}`,
+  });
+
+  revalidatePath("/[locale]/admin", "page");
+  return { success: true };
+}
