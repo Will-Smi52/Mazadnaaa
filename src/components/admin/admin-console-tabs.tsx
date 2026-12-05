@@ -218,7 +218,7 @@ export function AdminConsoleTabs({
                       defaultValue={o.status}
                       disabled={isPending}
                       onChange={(e) => handleOrderStatus(o.id, e.target.value)}
-                      className="h-8 rounded border border-border bg-background px-2 text-xs"
+                      className="h-8 rounded border border-border bg-surface px-2 text-xs text-ink"
                     >
                       <option value="pending">pending</option>
                       <option value="paid">paid</option>

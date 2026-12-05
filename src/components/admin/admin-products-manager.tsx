@@ -446,7 +446,7 @@ export function AdminProductsManager({ locale, products }: AdminProductsManagerP
               <select
                 name="condition"
                 defaultValue={editingProduct?.condition ?? "used"}
-                className="h-10 rounded-md border border-border bg-background px-3 text-sm"
+                className="h-10 rounded-md border border-border bg-surface px-3 text-sm text-ink"
               >
                 <option value="new">{isAr ? "جديد" : "New"}</option>
                 <option value="used">{isAr ? "مستعمل" : "Used"}</option>
@@ -520,7 +520,7 @@ export function AdminProductsManager({ locale, products }: AdminProductsManagerP
               setCategoryFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-md border border-border bg-background px-3 text-sm"
+            className="h-10 rounded-md border border-border bg-surface px-3 text-sm text-ink"
           >
             <option value="all">{isAr ? "كل التصنيفات" : "All Categories"}</option>
             {categories.map((c) => (
@@ -536,7 +536,7 @@ export function AdminProductsManager({ locale, products }: AdminProductsManagerP
               setConditionFilter(e.target.value);
               setPage(1);
             }}
-            className="h-10 rounded-md border border-border bg-background px-3 text-sm"
+            className="h-10 rounded-md border border-border bg-surface px-3 text-sm text-ink"
           >
             <option value="all">{isAr ? "كل الحالات" : "All Conditions"}</option>
             <option value="new">{isAr ? "جديد" : "New"}</option>
@@ -547,7 +547,7 @@ export function AdminProductsManager({ locale, products }: AdminProductsManagerP
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="h-10 rounded-md border border-border bg-background px-3 text-sm"
+            className="h-10 rounded-md border border-border bg-surface px-3 text-sm text-ink"
           >
             <option value="newest">{isAr ? "الأحدث" : "Newest"}</option>
             <option value="oldest">{isAr ? "الأقدم" : "Oldest"}</option>
@@ -562,7 +562,7 @@ export function AdminProductsManager({ locale, products }: AdminProductsManagerP
               setPageSize(val === "all" ? "all" : Number(val));
               setPage(1);
             }}
-            className="h-10 rounded-md border border-border bg-background px-3 text-sm"
+            className="h-10 rounded-md border border-border bg-surface px-3 text-sm text-ink"
           >
             <option value={25}>25</option>
             <option value={50}>50</option>
