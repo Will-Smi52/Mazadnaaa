@@ -1,8 +1,10 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatMoney, formatNumber } from "@/lib/utils";
+import { type AdminNotificationItem } from "@/components/admin/admin-notifications-panel";
+import { AdminConsoleTabs } from "@/components/admin/admin-console-tabs";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +33,9 @@ export default async function AdminConsolePage({
     { data: recentOrders },
     { data: recentLogs },
     { data: pendingSellers },
+    { data: products },
+    { data: closedAuctions },
+    { data: customers },
   ] = await Promise.all([
     supabase.from("products").select("id", { count: "exact", head: true }),
     supabase.from("auctions").select("id", { count: "exact", head: true }),
@@ -40,17 +45,33 @@ export default async function AdminConsolePage({
       .from("orders")
       .select("id, total_amount, status, payment_method, created_at")
       .order("created_at", { ascending: false })
-      .limit(15),
+      .limit(25),
     supabase
       .from("activity_log")
       .select("id, actor, action, created_at")
       .order("created_at", { ascending: false })
-      .limit(15),
+      .limit(25),
     supabase
       .from("sellers")
       .select("id, store_name, kyc_status, commission_rate, created_at")
       .order("created_at", { ascending: false })
-      .limit(10),
+      .limit(25),
+    supabase
+      .from("products")
+      .select("id, product_code, title, category, condition, created_at")
+      .order("created_at", { ascending: false })
+      .limit(25),
+    supabase
+      .from("auctions")
+      .select("id, status, current_price, start_price, winner_id, ends_at")
+      .not("winner_id", "is", null)
+      .order("ends_at", { ascending: false })
+      .limit(25),
+    supabase
+      .from("profiles")
+      .select("id, full_name, phone, created_at")
+      .order("created_at", { ascending: false })
+      .limit(25),
   ]);
 
   const stats = [
@@ -59,6 +80,27 @@ export default async function AdminConsolePage({
     { label: isAr ? "الطلبات" : "Orders", value: ordersCount ?? 0 },
     { label: isAr ? "العملاء" : "Users", value: usersCount ?? 0 },
   ];
+
+  const initialNotifications: AdminNotificationItem[] = [
+    ...(recentOrders ?? []).slice(0, 5).map((o) => ({
+      id: `order-${o.id}`,
+      type: "order" as const,
+      title: isAr ? "طلب جديد" : "New Order",
+      detail: `${o.id.slice(0, 8)} — ${formatMoney(Number(o.total_amount), locale)} (${o.status})`,
+      createdAt: o.created_at as string,
+      read: true,
+    })),
+    ...(recentLogs ?? []).slice(0, 5).map((l) => ({
+      id: `activity-${l.id}`,
+      type: "activity" as const,
+      title: String(l.action),
+      detail: String(l.actor ?? "-"),
+      createdAt: l.created_at as string,
+      read: true,
+    })),
+  ]
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 8);
 
   return (
     <div className="space-y-6">
@@ -84,81 +126,16 @@ export default async function AdminConsolePage({
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>{isAr ? "أحدث الطلبات والشحن" : "Recent Orders"}</CardTitle>
-          </CardHeader>
-          <CardContent className="divide-y divide-border text-sm">
-            {!recentOrders?.length ? (
-              <p className="text-ink-muted">{isAr ? "لا توجد طلبات" : "No orders"}</p>
-            ) : (
-              recentOrders.map((o) => (
-                <div key={o.id} className="flex items-center justify-between py-2.5">
-                  <div>
-                    <span className="font-mono text-xs">{o.id.slice(0, 8)}</span>
-                    <span className="ms-2 text-xs text-ink-muted">{o.payment_method ?? "-"}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="tabular-nums font-bold text-emerald">
-                      {formatMoney(Number(o.total_amount), locale)}
-                    </span>
-                    <Badge variant="secondary">{o.status}</Badge>
-                  </div>
-                </div>
-              ))
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{isAr ? "البائعون (Marketplace)" : "Sellers (Marketplace)"}</CardTitle>
-          </CardHeader>
-          <CardContent className="divide-y divide-border text-sm">
-            {!pendingSellers?.length ? (
-              <p className="text-ink-muted">
-                {isAr ? "لا يوجد بائعون مسجلون بعد" : "No sellers registered yet"}
-              </p>
-            ) : (
-              pendingSellers.map((s) => (
-                <div key={s.id} className="flex items-center justify-between py-2.5">
-                  <span className="font-semibold">{s.store_name}</span>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-ink-muted">{s.commission_rate}%</span>
-                    <Badge variant={s.kyc_status === "verified" ? "default" : "warning"}>
-                      {s.kyc_status}
-                    </Badge>
-                  </div>
-                </div>
-              ))
-            )}
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{isAr ? "سجل النشاط (Audit Log)" : "Activity Audit Log"}</CardTitle>
-        </CardHeader>
-        <CardContent className="divide-y divide-border text-sm">
-          {!recentLogs?.length ? (
-            <p className="text-ink-muted">{isAr ? "لا توجد سجلات" : "No audit logs"}</p>
-          ) : (
-            recentLogs.map((l) => (
-              <div key={l.id} className="flex items-center justify-between py-2">
-                <div>
-                  <span className="font-semibold">{l.action}</span>
-                  <span className="ms-2 text-xs text-ink-muted">{l.actor ?? "-"}</span>
-                </div>
-                <span className="text-xs text-ink-muted">
-                  {new Date(l.created_at as string).toLocaleString(isAr ? "ar-EG" : "en-US")}
-                </span>
-              </div>
-            ))
-          )}
-        </CardContent>
-      </Card>
+      <AdminConsoleTabs
+        locale={locale}
+        initialNotifications={initialNotifications}
+        products={products ?? []}
+        orders={recentOrders ?? []}
+        winners={closedAuctions ?? []}
+        customers={customers ?? []}
+        sellers={pendingSellers ?? []}
+        logs={recentLogs ?? []}
+      />
     </div>
   );
 }
